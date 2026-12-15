@@ -24,3 +24,4 @@ If the repository is renamed or a custom domain is added, update those three pla
 
 - Client products are shown as illustrative mockups, never real screenshots.
 - The Finance screenshots are renders of the real app with sample data.
+- The Finance APK is attached to a GitHub Release of this repository (tag `finance-v<version>`), never committed. The download links and the size on the two pages name the version.

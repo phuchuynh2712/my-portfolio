@@ -825,6 +825,34 @@ h2 {
   box-shadow: 0 8px 20px var(--shadow);
 }
 
+/* Download the app */
+.featured-actions,
+.get-app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.featured-actions {
+  gap: 12px;
+}
+
+.get-app {
+  margin-top: 24px;
+}
+
+.get-app-note {
+  margin-top: 14px;
+  color: var(--faint);
+  font-size: 15px;
+  max-width: 70ch;
+}
+
+.get-app-note a {
+  text-decoration: underline;
+}
+
 .cs-head h1 {
   margin-top: 28px;
   max-width: 18ch;
