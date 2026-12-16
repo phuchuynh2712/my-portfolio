@@ -325,6 +325,18 @@ ul {
   }
 }
 
+/* Very narrow phones: let the name wrap so the header button stays on screen */
+@media (max-width: 360px) {
+  .brand {
+    white-space: normal;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .nav {
+    flex-shrink: 0;
+  }
+}
+
 /* Headings */
 h1 {
   font-size: clamp(38px, 5.2vw, 64px);
