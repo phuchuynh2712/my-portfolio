@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finance: a personal finance manager, built spec first · Huỳnh Hữu Phúc</title>
-<meta name="description" content="Case study: a personal finance management app for budgeting and expense control. Offline-first, in Vietnamese and English, on iOS, Android and the web, built with Flutter, a spec-first workflow and 1,900+ tests.">
+<meta name="description" content="Case study: a personal finance management app for budgeting and expense control. Offline-first, in Vietnamese and English, on iOS, Android and the web, built with Flutter, a spec-first workflow and 6,800+ tests.">
 <link rel="canonical" href="https://phuchuynh2712.github.io/my-portfolio/finance/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Finance: a personal finance manager, built spec first">
-<meta property="og:description" content="Offline-first Flutter app on iOS, Android and the web. 33 feature specs, 1,900+ tests.">
+<meta property="og:description" content="Offline-first Flutter app on iOS, Android and the web. 42 specs, 6,800+ tests.">
 <meta property="og:url" content="https://phuchuynh2712.github.io/my-portfolio/finance/">
 <meta property="og:image" content="https://phuchuynh2712.github.io/my-portfolio/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -93,7 +93,7 @@
     <article class="card feature"><p class="mono mono--accent">03</p><h3>Fast expense entry</h3><p>A number pad and a list of items, with a live note of what will be left after the transaction. On iOS and Android, receipts can be scanned on the device.</p></article>
     <article class="card feature"><p class="mono mono--accent">04</p><h3>History that stays honest</h3><p>A correction does not rewrite the past. It adds a reversing entry, so the audit trail stays intact and balances stay correct.</p></article>
     <article class="card feature"><p class="mono mono--accent">05</p><h3>Monthly reports</h3><p>Income, expense and spending by item for any month, with the same numbers the plan uses.</p></article>
-    <article class="card feature"><p class="mono mono--accent">06</p><h3>Secured the way each platform allows</h3><p>Biometric sign-in, a PIN fallback and an inactivity lock, chosen by what the device can actually do.</p></article>
+    <article class="card feature"><p class="mono mono--accent">06</p><h3>Secured the way each platform allows</h3><p>Biometric sign-in, a PIN fallback and an inactivity lock, chosen by what the device can actually do. The first test build, in local mode, has an optional app lock that asks for the phone's own biometric or screen lock.</p></article>
   </div>
   <p class="note">Also: Vietnamese and English, light and dark themes, and layouts for phone, tablet and web.</p>
 </section>
@@ -104,9 +104,9 @@
     <h2 id="decisions-title">Four choices, and why I made them.</h2>
   </div>
   <div class="decisions">
-    <div class="decision"><div><p class="mono mono--accent">Decision 01</p><h3>Local first, sync second</h3></div><p>Drift on SQLite holds the truth on the device; Supabase handles sign-in and realtime sync. Every screen reads from one local source, so the app is fast and works offline.</p></div>
+    <div class="decision"><div><p class="mono mono--accent">Decision 01</p><h3>Local first, sync second</h3></div><p>Drift on SQLite holds the truth on the device; Supabase handles sign-in and realtime sync. Every screen reads from one local source, so the app is fast and works offline. The first test build runs in local mode only: no account, and nothing leaves the phone. Sign-in and sync stay in the code, switched off, for a later release.</p></div>
     <div class="decision"><div><p class="mono mono--accent">Decision 02</p><h3>One layout system for phone, tablet and web</h3></div><p>Window width alone picks the layout, never the device type: a bottom bar on phones, a navigation rail from 600dp, and a capped content width on wide windows. The breakpoints live in one shared definition, and widget tests cover each layout. A permanent sidebar for large windows is specified for the redesign.</p></div>
-    <div class="decision"><div><p class="mono mono--accent">Decision 03</p><h3>Security by capability, not by platform</h3></div><p>Biometrics where available. A phone or tablet without them gets a six-digit PIN: obvious ones like 123456 are refused, five wrong tries invalidate it, and it expires after a year. The web gets an inactivity lock plus the password, because a PIN would sit in the same browser storage as the session and add convenience, not protection.</p></div>
+    <div class="decision"><div><p class="mono mono--accent">Decision 03</p><h3>Security by capability, not by platform</h3></div><p>Biometrics where available. A phone or tablet without them gets a six-digit PIN: obvious ones like 123456 are refused, five wrong tries invalidate it, and it expires after a year. The web gets an inactivity lock plus the password, because a PIN would sit in the same browser storage as the session and add convenience, not protection. That is the account mode: the first, local-only test build has no PIN of its own and relies on the phone's own lock.</p></div>
     <div class="decision"><div><p class="mono mono--accent">Decision 04</p><h3>Corrections are new entries, never edits</h3></div><p>Changing a transaction posts a reversing entry and a new one. A reversed transaction stays in the history and can no longer be changed, which keeps every balance explainable.</p></div>
   </div>
 </section>
@@ -115,16 +115,16 @@
   <div class="section-head">
     <p class="mono">03 — How I built it</p>
     <h2 id="built-title">Specs and tests did the heavy lifting.</h2>
-    <p class="intro">I built Finance during the past year, when I started working with AI coding tools. Each feature went through the same loop: a written spec, a plan checked against the project constitution, a task list, implementation with Claude Code, and verification. The constitution is where decisions live, each amendment with its reason.</p>
+    <p class="intro">I built Finance over the past six months, when I started working with AI coding tools. Each feature went through the same loop: a written spec, a plan checked against the project constitution, a task list, implementation with Claude Code, and verification. The constitution is where decisions live, each amendment with its reason.</p>
   </div>
   <div class="numbers">
-    <div><div class="number">33</div><div class="number-label">feature specs, from budget envelopes to receipt scanning</div></div>
-    <div><div class="number">1,900+</div><div class="number-label">automated tests across 205 test files</div></div>
-    <div><div class="number">~41k</div><div class="number-label">lines of hand-written Dart in 212 files, plus generated code</div></div>
-    <div><div class="number">v1.9</div><div class="number-label">project constitution, amended with a rationale each time</div></div>
+    <div><div class="number">42</div><div class="number-label">specs, from budget envelopes to receipt scanning</div></div>
+    <div><div class="number">6,800+</div><div class="number-label">automated tests across 383 test files</div></div>
+    <div><div class="number">~62k</div><div class="number-label">lines of hand-written Dart in 445 files, plus generated code</div></div>
+    <div><div class="number">v1.12</div><div class="number-label">project constitution, amended with a rationale each time</div></div>
   </div>
   <div class="quotes">
-    <p class="mono mono--accent">Two rules from the project constitution, v1.9.0</p>
+    <p class="mono mono--accent">Two rules from the project constitution, v1.12.0</p>
     <div class="quote-grid">
       <div class="card quote"><p class="mono">Testing</p><p>Tests MUST be written or updated in the same pull request as the behavior they cover — no "add tests later" follow-ups for financial logic.</p></div>
       <div class="card quote"><p class="mono">Offline first</p><p>The UI MUST NEVER block on network sync — all reads/writes against the local DB MUST succeed immediately regardless of connectivity.</p></div>
